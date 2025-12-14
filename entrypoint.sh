@@ -70,6 +70,9 @@ fi
 echo "Running npm install..."
 npm install || { echo "ERROR: npm install failed!"; exit $EXIT_INSTALLATION_ERROR; }
 
+echo "Checking for critical CVEs..."
+/check_cves.sh || { echo "ERROR: Critical CVEs detected!"; exit $EXIT_SECURITY_ALERT; }
+
 echo "Performing integrity checks on JavaScript files..."
 SUSPICIOUS_FILES=$(find . -type f -name "*.js" -exec sha256sum {} \; | grep -iE "$MALICIOUS_HASHES" || true)
 
