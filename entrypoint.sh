@@ -39,6 +39,7 @@ EXIT_INSTALLATION_ERROR=2
 
 echo "Validating GitHub Token..."
 
+if [ -f /app/.npmrc ] ; then cp /app/.npmrc ~/test/.npmrc; fi
 if [ -f /app/package.json ] ; then cp /app/package.json ~/test/package.json; fi
 if [ -f /app/package-lock.json ] ; then cp /app/package-lock.json ~/test/package-lock.json; fi
 if [ -f /app/.env ] ; then echo ".env file found. Exiting"; exit $EXIT_INSTALLATION_ERROR; fi
@@ -54,7 +55,7 @@ else
         https://api.github.com 2>&1)
 
     if echo "${GITHUB_READ_TOKEN}" | grep -q "^ghs_"; then
-        echo "GitHub Actions token detected - skipping read-only scope check."
+        echo "GitHub Actions token detected - skipping read-only scope check. Ensure you're using read scope in the action."
     elif ! echo "$GITHUB_TOKEN_HEADERS" | grep -qi 'x-oauth-scopes:'; then
         echo "ERROR: Cannot determine token scope (may be fine-grained). Only read-only tokens are permitted!"
         exit $EXIT_INSTALLATION_ERROR

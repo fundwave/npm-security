@@ -5,7 +5,8 @@ RUN chown -R node:node /home/node/test
 
 WORKDIR /home/node/test
 
-COPY .npmrc /home/node/.npmrc
+COPY checksums/ /home/node/test/checksums/
+COPY patterns/ /home/node/test/patterns/
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
